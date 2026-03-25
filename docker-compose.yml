@@ -1,0 +1,14 @@
+services:
+  rstudio:
+    build: .
+    container_name: rstudio
+    ports:
+      - "8787:8787"
+    environment:
+      - DISABLE_AUTH=true
+    volumes:
+      # Mount entire WSL home directory
+      - /home/${USER}:/home/rstudio/home
+      # Persist packages to user library (R 4.5)
+      - ./r-packages:/home/rstudio/R/x86_64-pc-linux-gnu-library/4.5
+    restart: unless-stopped
